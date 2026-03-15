@@ -25,10 +25,10 @@ export const Dashboard: React.FC = () => {
   const level = gameState.level;
   const pointsForNext = getPointsForNextLevel(level + 1);
   const pointsForCurrent = getPointsForCurrentLevel(level);
-  const levelDenominator = pointsForNext - pointsForCurrent;
-  const levelProgress = levelDenominator <= 0
+  const pointsRequiredForNextLevel = pointsForNext - pointsForCurrent;
+  const levelProgress = pointsRequiredForNextLevel <= 0
     ? 100
-    : Math.round(((gameState.totalPoints - pointsForCurrent) / levelDenominator) * 100);
+    : Math.round(((gameState.totalPoints - pointsForCurrent) / pointsRequiredForNextLevel) * 100);
 
   const criticalProblems = problems.filter(
     (p) => p.priority === 'critical' && p.status !== 'resolved'

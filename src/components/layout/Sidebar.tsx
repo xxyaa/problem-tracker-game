@@ -31,10 +31,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange }) =
   const level = getLevelFromPoints(gameState.totalPoints);
   const pointsForNext = getPointsForNextLevel(level + 1);
   const pointsForCurrent = getPointsForCurrentLevel(level);
-  const denominator = pointsForNext - pointsForCurrent;
-  const progress = denominator <= 0
+  const pointsRequiredForNextLevel = pointsForNext - pointsForCurrent;
+  const progress = pointsRequiredForNextLevel <= 0
     ? 100
-    : Math.round(((gameState.totalPoints - pointsForCurrent) / denominator) * 100);
+    : Math.round(((gameState.totalPoints - pointsForCurrent) / pointsRequiredForNextLevel) * 100);
 
   return (
     <aside className="w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col h-full">
